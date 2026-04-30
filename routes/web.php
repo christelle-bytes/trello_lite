@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\ProjectsController;
+use App\Http\Controllers\TasksController;
 use Illuminate\Foundation\Application;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
@@ -31,5 +32,7 @@ Route::get('/home', function(){ return Inertia::render('Home');})->middleware('a
 
 
 Route::get('/project' , [ProjectsController::class , 'index'])->name('project.index');
+
+Route::get('/tasks', [TasksController::class, 'index']);
 
 require __DIR__.'/auth.php';

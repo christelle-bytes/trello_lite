@@ -14,6 +14,6 @@ class Tasks extends Model
  }
 
  public function project(){
-    return $this->hasMany(Projects::class);
+    return $this->belongsTo(Projects::class);
  }
 }

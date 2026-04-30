@@ -60,7 +60,10 @@ const props=defineProps({
 
           <div class="mt-6 pt-4 border-t border-gray-100 flex justify-end">
             <button class="text-indigo-600 font-medium hover:text-indigo-800 transition text-sm">
-              Gérer le projet →
+                <Link href="tasks" > Voir les tâches 
+            <span class="mr-1">→</span> 
+          </Link>
+             
             </button>
           </div>
         </div>
