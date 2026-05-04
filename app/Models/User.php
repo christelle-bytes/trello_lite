@@ -32,8 +32,9 @@ class User extends Authenticatable
     }
 
     public function tasks(){
-        return $this->hasMany(Tasks::class);
-    }
+    return $this->belongsToMany(Tasks::class, 'task_users', 'user_id', 'task_id');
+}
+
 
 
     public function projects(){

@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Projects;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
+use Illuminate\Support\Facades\Auth;
 
 class ProjectsController extends Controller
 {
@@ -13,4 +14,23 @@ class ProjectsController extends Controller
 
     return Inertia::render("projet/Index", ["projects"=> $projects]);
    }
+
+   public function create(){
+      return Inertia::render("projet/Create");
+   }
+
+   public function store(Request $request){
+         $request->validate([
+            'nom'=>'required'
+
+         ]);
+
+         $project=Projects::create([
+            'nom'=>$request->nom,
+            'user_id'=>Auth::id(),
+         ]);
+         return redirect()->route('project.index');
+   }
+
+
 }

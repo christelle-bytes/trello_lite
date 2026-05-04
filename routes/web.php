@@ -6,6 +6,8 @@ use App\Http\Controllers\TasksController;
 use Illuminate\Foundation\Application;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
+use App\Http\Controllers\TaskUserController;
+
 
 Route::get('/', function () {
     return Inertia::render('Welcome', [
@@ -28,11 +30,41 @@ Route::middleware('auth')->group(function () {
 
 //MON TRAVAIL 
 
+//LA PAGE HOME
 Route::get('/home', function(){ return Inertia::render('Home');})->middleware('auth')->name('home');
 
-
+//LA PAGE DE LISTE DES PROJECTS
 Route::get('/project' , [ProjectsController::class , 'index'])->name('project.index');
 
-Route::get('/tasks', [TasksController::class, 'index']);
+//LE FORMULAIRE DE PROJECTS
+Route::get('project/create' , [ProjectsController::class , 'create'])->middleware('admin');
+
+//LE FORMULAIRE DE PROJECTS
+Route::post('project' , [ProjectsController::class , 'store'])->middleware('auth'  , 'admin');
+
+//LA PAGE DE LISTE DES TASKS
+Route::get('/tasks', [TasksController::class, 'index'])->name('tasks.index');
+
+//PAGE DU FORMULAIRE DE TASKS
+Route::get('/tasks/create', [TasksController::class, 'create'])->middleware('admin')->name('tasks.create');
+
+//CREATION D UNE TACHE
+Route::post('/tasks', [TasksController::class, 'store'])->middleware('admin')->name('tasks.store');
+
+Route::post('/task-user', [TaskUserController::class, 'store'])->middleware('admin')->name('task-user.store');
+
+
+
+Route::get('/my-tasks', [TasksController::class, 'myTasks'])->middleware('auth')->name('my-tasks');
+
+Route::patch('/tasks/{task}/status', [TasksController::class, 'updateStatus'])->middleware('auth')->name('tasks.status');
+
+
+
+
+
+
+
+
 
 require __DIR__.'/auth.php';
