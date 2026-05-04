@@ -40,7 +40,7 @@ Route::get('/project' , [ProjectsController::class , 'index'])->name('project.in
 Route::get('project/create' , [ProjectsController::class , 'create'])->middleware('admin');
 
 //LE FORMULAIRE DE PROJECTS
-Route::post('project' , [ProjectsController::class , 'store'])->middleware('auth'  , 'admin');
+Route::post('project' , [ProjectsController::class , 'store'])->middleware('auth','admin');
 
 //LA PAGE DE LISTE DES TASKS
 Route::get('/tasks', [TasksController::class, 'index'])->name('tasks.index');
@@ -51,12 +51,24 @@ Route::get('/tasks/create', [TasksController::class, 'create'])->middleware('adm
 //CREATION D UNE TACHE
 Route::post('/tasks', [TasksController::class, 'store'])->middleware('admin')->name('tasks.store');
 
+
+// AFFICHAGE DU FORMULAIRE D'ÉDITION
+Route::get('/tasks/{task}/edit', [TasksController::class, 'edit'])->middleware('admin')->name('tasks.edit');
+
+// MISE À JOUR DES DONNÉES (Titre, Description, Projet)
+Route::put('/tasks/{task}', [TasksController::class, 'update'])->middleware('admin')->name('tasks.update');
+
+// SUPPRESSION D'UNE TÂCHE
+Route::delete('/tasks/{task}', [TasksController::class, 'destroy'])->middleware('admin')->name('tasks.destroy');
+
+
 Route::post('/task-user', [TaskUserController::class, 'store'])->middleware('admin')->name('task-user.store');
 
-
-
+//POUR DIRIGER VERS LES TACHES INDIVIDUELLES
 Route::get('/my-tasks', [TasksController::class, 'myTasks'])->middleware('auth')->name('my-tasks');
 
+
+//POUR LA MODIFICATION
 Route::patch('/tasks/{task}/status', [TasksController::class, 'updateStatus'])->middleware('auth')->name('tasks.status');
 
 

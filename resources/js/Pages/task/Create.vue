@@ -2,7 +2,12 @@
 import { useForm, Head, Link } from '@inertiajs/vue3'
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout.vue'
 
-const form = useForm({ title: '', project_id: '' })
+const form = useForm({ 
+    title: '',
+    description:'',
+    project_id: '',
+
+})
 const props = defineProps({ projects: Array })
 
 function submit() {
@@ -33,6 +38,19 @@ function submit() {
                         />
                         <p v-if="form.errors.title" class="text-red-500 text-xs mt-1">{{ form.errors.title }}</p>
                     </div>
+
+
+
+                                        <div>
+    <label class="block text-sm font-medium text-gray-700 mb-1">Description</label>
+    <textarea
+        v-model="form.description"
+        placeholder="Décrivez les détails de la tâche..."
+        rows="3"
+        class="w-full border border-gray-300 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
+    ></textarea>
+    <p v-if="form.errors.description" class="text-red-500 text-xs mt-1">{{ form.errors.description }}</p>
+</div>
 
                     <div>
                         <label class="block text-sm font-medium text-gray-700 mb-1">Projet</label>

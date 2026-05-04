@@ -15,6 +15,6 @@ public function users(){
 
 
  public function project(){
-    return $this->belongsTo(Projects::class);
+    return $this->belongsTo(Projects::class, 'project_id');
  }
 }

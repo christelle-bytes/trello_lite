@@ -9,7 +9,7 @@ class Projects extends Model
 
     protected $fillable = ['nom', 'user_id'];
     public function tasks(){
-        return $this->hasMany(Tasks::class);
+        return $this->hasMany(Tasks::class, 'project_id');
     }
 
     public function user(){
